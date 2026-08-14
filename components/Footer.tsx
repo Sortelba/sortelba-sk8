@@ -96,6 +96,14 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 >
                     Trick Randomizer
                 </button>
+                <a
+                    href="https://curbside.sortelba.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-gray hover:text-brand-primary transition-colors duration-300"
+                >
+                    Skate News
+                </a>
             </div>
             <p className="text-sm text-brand-gray">
               &copy; {new Date().getFullYear()} Sortelba. Alle Rechte vorbehalten.

@@ -103,6 +103,14 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     <button onClick={() => setIsMapModalOpen(true)} className="text-brand-gray hover:text-brand-primary transition-colors duration-300">Skate Spots</button>
                     <button onClick={() => setIsRandomizerModalOpen(true)} className="text-brand-gray hover:text-brand-primary transition-colors duration-300">Trick Randomizer</button>
                     <button onClick={() => onNavigate('verein-finder')} className="text-brand-gray hover:text-brand-primary transition-colors duration-300">Verein Finden</button>
+                    <a
+                        href="https://curbside.sortelba.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-brand-gray hover:text-brand-primary transition-colors duration-300"
+                    >
+                        Skate News
+                    </a>
                 </div>
                 
                 <p className="text-sm text-brand-gray text-center md:text-right">
