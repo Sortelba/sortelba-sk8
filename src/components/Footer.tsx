@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Page } from '../types';
 import Modal from './Modal';
 import TrickRandomizerModal from './TrickRandomizerModal';
 import { SOCIAL_LINKS } from '../constants';
+
+// Kommt aus vite.config.ts
+declare const __BUILD_YEAR__: number;
 
 interface FooterProps {
   onNavigate: (page: Page, subject?: string) => void;
@@ -36,6 +39,10 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     const [isMapModalOpen, setIsMapModalOpen] = useState(false);
     const [isRandomizerModalOpen, setIsRandomizerModalOpen] = useState(false);
     const [isVoucherModalOpen, setIsVoucherModalOpen] = useState(false);
+
+    // Startet mit dem Jahr aus dem fertigen HTML und stellt dann auf das aktuelle um.
+    const [year, setYear] = useState(__BUILD_YEAR__);
+    useEffect(() => setYear(new Date().getFullYear()), []);
 
     const voucherOptions = [
         {
@@ -114,7 +121,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </div>
                 
                 <p className="text-sm text-brand-gray text-center md:text-right">
-                    &copy; {new Date().getFullYear()} Sortelba. Alle Rechte vorbehalten.
+                    &copy; {year} Sortelba. Alle Rechte vorbehalten.
                 </p>
             </div>
           </div>

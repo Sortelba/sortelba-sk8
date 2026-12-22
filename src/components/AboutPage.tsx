@@ -4,10 +4,10 @@ import { SOCIAL_LINKS } from '../constants';
 
 const AboutPage: React.FC = () => {
   const carouselImages = [
-    'https://raw.githubusercontent.com/Sortelba/assets-sortelba.de/main/images/steffen-ortelbach.jpg',
-    'https://raw.githubusercontent.com/Sortelba/assets-sortelba.de/main/images/_DSC3413 2.JPG',
-    'https://raw.githubusercontent.com/Sortelba/assets-sortelba.de/main/images/_DSC3384 2.JPG',
-    'https://raw.githubusercontent.com/Sortelba/assets-sortelba.de/main/images/Steffen_bsTail_Rottweil.jpg',
+    { src: 'https://raw.githubusercontent.com/Sortelba/assets-sortelba.de/main/images/steffen-ortelbach.jpg', alt: 'Skateboard-Coach Steffen Ortelbach fährt lächelnd auf dem Skateboard' },
+    { src: 'https://raw.githubusercontent.com/Sortelba/assets-sortelba.de/main/images/_DSC3413 2.JPG', alt: 'Steffen Ortelbach steht mit seinem Skateboard auf einer Rampe im Skatepark' },
+    { src: 'https://raw.githubusercontent.com/Sortelba/assets-sortelba.de/main/images/_DSC3384 2.JPG', alt: 'Steffen Ortelbach bei einem Skateboard-Trick an einer Box im Skatepark' },
+    { src: 'https://raw.githubusercontent.com/Sortelba/assets-sortelba.de/main/images/Steffen_bsTail_Rottweil.jpg', alt: 'Steffen Ortelbach bei einem Tailslide in Rottweil' },
   ];
 
   return (

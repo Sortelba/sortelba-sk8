@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 interface ImageCarouselProps {
-  images: string[];
+  images: { src: string; alt: string }[];
 }
 
 const ImageCarousel: React.FC<ImageCarouselProps> = ({ images }) => {
@@ -32,8 +32,8 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images }) => {
         {images.map((image, index) => (
           <img
             key={index}
-            src={image}
-            alt={`Slide ${index + 1}`}
+            src={image.src}
+            alt={image.alt}
             className="w-full h-full object-cover flex-shrink-0"
           />
         ))}
