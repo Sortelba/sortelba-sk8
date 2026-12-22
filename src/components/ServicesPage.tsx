@@ -226,7 +226,7 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             price: "€25",
             priceDetails: "/ Pers. / 90 Min.",
             features: [
-                "Lernen mit Freunden (2-4 Pers.)",
+                "Lernen mit Freunden (2-5 Pers.)",
                 "Gemeinsamer Spaß & Motivation",
                 "Günstigerer Preis pro Person",
                 "Eigenes Equipment erforderlich",
