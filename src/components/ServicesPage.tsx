@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import type { Page } from '../types';
 import ServiceDetailModal from './ServiceDetailModal';
-import Modal from './Modal';
+import ExcursionModal, { formatPrice, isBookable } from './ExcursionModal';
+import type { Excursion, ExcursionData } from './ExcursionModal';
 
 interface Service {
     title: string;
@@ -9,18 +10,6 @@ interface Service {
     features: string[];
     detailedDescription: string;
     targetAudience: string;
-}
-
-interface Excursion {
-    date: string;
-    location: string;
-    status: string;
-    isAvailable: boolean;
-}
-
-interface ExcursionData {
-    excursionsEnabled: boolean;
-    schedule: Excursion[];
 }
 
 const services: Service[] = [
@@ -72,7 +61,7 @@ const services: Service[] = [
             "Freies Skaten in der Gruppe (max. 3 Mitfahrer)",
             "Neue Spots und Leute kennenlernen"
         ],
-        detailedDescription: "Du hast Lust, neue Skateparks zu erkunden, aber keine Mitfahrgelegenheit oder Motivation alleine zu fahren? Dann komm mit mir auf einen Tagesausflug! Ich fahre mit einer kleinen Gruppe von bis zu 4 Personen zu einem Skatepark meiner Wahl. Vor Ort gibt es keinen Unterricht, wir skaten einfach zusammen, haben eine gute Zeit und motivieren uns gegenseitig. Es ist die perfekte Gelegenheit, neue Spots zu sehen und andere Skater kennenzulernen. Verpflegung ist selbst mitzubringen.",
+        detailedDescription: "Du hast Lust, neue Skateparks zu erkunden, aber keine Mitfahrgelegenheit oder Motivation alleine zu fahren? Dann komm mit mir auf einen Tagesausflug! Ich fahre mit einer kleinen Gruppe von bis zu 4 Personen zu einem Skatepark meiner Wahl. Vor Ort gibt es keinen Unterricht, wir skaten einfach zusammen, haben eine gute Zeit und motivieren uns gegenseitig. Es ist die perfekte Gelegenheit, neue Spots zu sehen und andere Skater kennenzulernen. Verpflegung bringst du selbst mit, bei manchen Ausflügen kannst du ein Care Package dazubuchen.",
         targetAudience: "Alle Skater, die sicher fahren können und Lust auf einen entspannten Tag in einem anderen Skatepark haben."
     },
     {
@@ -153,7 +142,7 @@ const PriceCard: React.FC<{
 );
 
 interface ServicesPageProps {
-  onNavigate: (page: Page, subject?: string) => void;
+  onNavigate: (page: Page, subject?: string, booking?: string) => void;
 }
 
 const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
@@ -235,15 +224,6 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
         }
     ];
     
-    const getStatusColor = (status: string) => {
-        const lowerStatus = status.toLowerCase();
-        if (lowerStatus.includes("vorbei")) return "text-gray-500";
-        if (lowerStatus.includes("ausgebucht")) return "text-red-600";
-        if (lowerStatus.includes("wenige")) return "text-orange-500";
-        if (lowerStatus.includes("verfügbar")) return "text-green-600";
-        return "text-brand-gray";
-    };
-
     const handleGoToPricing = () => {
         const serviceTitle = selectedService?.title;
         setSelectedService(null);
@@ -263,10 +243,16 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
         }, 150);
     };
 
-    const handleExcursionInquiry = (date: string, location: string) => {
+    const handleExcursionInquiry = (subject: string, booking: string) => {
         setIsScheduleModalOpen(false);
-        onNavigate('contact', `Anfrage Ausflug: ${location} am ${date}`);
+        onNavigate('contact', subject, booking);
     };
+
+    // Preis und Care Package richten sich nach den buchbaren Terminen.
+    const bookableTrips = excursionSchedule.filter(isBookable);
+    const tripPrices = bookableTrips.flatMap((trip) => (trip.price === undefined ? [] : [trip.price]));
+    const lowestPrice = tripPrices.length > 0 ? Math.min(...tripPrices) : null;
+    const hasCarePackage = bookableTrips.some((trip) => trip.extras?.some((extra) => extra.id === 'care'));
 
     return (
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
@@ -321,16 +307,16 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                             <div className="p-8 rounded-lg border border-gray-200 shadow-sm bg-white transition-all duration-300 flex flex-col text-center w-full">
                                 <h3 className="text-2xl font-bold text-brand-dark">Tagesausflug</h3>
                                 <div className="my-4">
-                                    <span className="text-5xl font-black text-brand-dark">Auf Anfrage</span>
-                                    <p className="text-brand-gray mt-1">Preis je nach Ziel</p>
+                                    <span className="text-5xl font-black text-brand-dark">{lowestPrice === null ? 'Auf Anfrage' : new Set(tripPrices).size > 1 || tripPrices.length < bookableTrips.length ? `ab ${formatPrice(lowestPrice)}` : formatPrice(lowestPrice)}</span>
+                                    <p className="text-brand-gray mt-1">{lowestPrice === null ? 'Preis je nach Ziel' : 'pro Person, je nach Ziel'}</p>
                                 </div>
                                 <ul className="space-y-3 mb-8 flex-grow text-left">
                                     {[
                                         "Transport zum Skatepark & zurück",
-                                        "Maximal 3 Mitfahrer",
+                                        "Kleine Gruppe",
                                         "Gratis Wasser",
                                         "Freies Skaten in der Gruppe",
-                                        "Verpflegung selbst mitbringen",
+                                        hasCarePackage ? "Care Package mit Verpflegung möglich" : "Verpflegung selbst mitbringen",
                                     ].map((feature, index) => (
                                         <li key={index} className="flex items-center text-gray-700">
                                             <svg className="w-5 h-5 mr-3 text-brand-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
@@ -342,7 +328,7 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                                     onClick={() => setIsScheduleModalOpen(true)}
                                     className="w-full py-3 px-6 font-bold rounded-lg transition-colors duration-300 bg-brand-primary text-white hover:bg-blue-600"
                                 >
-                                    Termine ansehen
+                                    Termine ansehen & buchen
                                 </button>
                             </div>
                         ) : (
@@ -481,40 +467,11 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             )}
 
             {isScheduleModalOpen && (
-                 <Modal
-                    isOpen={isScheduleModalOpen}
+                <ExcursionModal
+                    schedule={excursionSchedule}
                     onClose={() => setIsScheduleModalOpen(false)}
-                    title="Kommende Skatepark Ausflüge"
-                >
-                    <div className="p-6 sm:p-8">
-                        <div className="space-y-4 text-brand-gray">
-                            <p>Hier findest du die nächsten geplanten Termine. Die Plätze sind auf 3 Mitfahrer begrenzt. Sei schnell und sichere dir deinen Platz!</p>
-                            {excursionSchedule.length > 0 ? (
-                                <ul className="space-y-3 pt-4">
-                                    {excursionSchedule.map((trip) => (
-                                        <li key={trip.date} className={`p-4 rounded-lg border flex items-center justify-between ${trip.isAvailable ? 'bg-brand-light border-gray-200' : 'bg-gray-100 border-gray-200'}`}>
-                                            <div>
-                                                <p className={`font-bold ${trip.isAvailable ? 'text-brand-dark' : 'text-gray-500'}`}>{trip.date}</p>
-                                                <p className={trip.isAvailable ? '' : 'text-gray-500'}>{trip.location}</p>
-                                                <p className={`text-sm font-semibold ${getStatusColor(trip.status)}`}>{trip.status}</p>
-                                            </div>
-                                            <button
-                                                onClick={() => handleExcursionInquiry(trip.date, trip.location)}
-                                                disabled={!trip.isAvailable}
-                                                className="ml-auto flex-shrink-0 px-4 py-2 bg-blue-50 text-brand-primary font-bold rounded-lg hover:bg-blue-100 transition-colors duration-300 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
-                                            >
-                                                Anfragen
-                                            </button>
-                                        </li>
-                                    ))}
-                                </ul>
-                            ) : (
-                                 <p className="text-center py-8">Aktuell sind keine neuen Ausflüge geplant. Schau bald wieder vorbei!</p>
-                            )}
-                            <p className="text-sm pt-2">Weitere Termine folgen in Kürze.</p>
-                        </div>
-                    </div>
-                </Modal>
+                    onRequest={handleExcursionInquiry}
+                />
             )}
         </div>
     );

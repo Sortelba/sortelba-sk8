@@ -3,6 +3,8 @@ import emailjs from '@emailjs/browser';
 
 interface ContactPageProps {
     initialSubject?: string;
+    // Auswahl aus den Ausflügen, eine Angabe pro Zeile. Geht mit der Nachricht mit.
+    initialBooking?: string;
 }
 
 const topicOptions = [
@@ -12,11 +14,12 @@ const topicOptions = [
     'Sonstiges'
 ];
 
-const ContactPage: React.FC<ContactPageProps> = ({ initialSubject = '' }) => {
+const ContactPage: React.FC<ContactPageProps> = ({ initialSubject = '', initialBooking = '' }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState(initialSubject);
   const [message, setMessage] = useState('');
+  const [booking, setBooking] = useState(initialBooking);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -27,7 +30,8 @@ const ContactPage: React.FC<ContactPageProps> = ({ initialSubject = '' }) => {
 
   useEffect(() => {
     setSubject(initialSubject);
-  }, [initialSubject]);
+    setBooking(initialBooking);
+  }, [initialSubject, initialBooking]);
 
   useEffect(() => {
     const currentTopics = topicOptions.filter(topic => subject.includes(topic));
@@ -62,7 +66,9 @@ const ContactPage: React.FC<ContactPageProps> = ({ initialSubject = '' }) => {
         from_name: name,
         from_email: email,
         subject: subject,
-        message: message,
+        message: booking
+            ? [booking, `Name: ${name}`, `E-Mail: ${email}`, message.trim() && `\nNachricht:\n${message.trim()}`].filter(Boolean).join('\n')
+            : message,
     };
 
     emailjs.send(serviceID, templateID, templateParams, publicKey)
@@ -90,7 +96,8 @@ const ContactPage: React.FC<ContactPageProps> = ({ initialSubject = '' }) => {
       setName('');
       setEmail('');
       setMessage('');
-      setSubject(initialSubject);
+      setSubject('');
+      setBooking('');
       setSubmitError('');
   }
 
@@ -122,6 +129,15 @@ const ContactPage: React.FC<ContactPageProps> = ({ initialSubject = '' }) => {
             </p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-6 bg-white p-8 rounded-lg border border-gray-200 shadow-sm">
+            {booking && (
+                <div className="p-4 rounded-lg bg-blue-50 border border-blue-100">
+                    <h3 className="font-bold text-brand-dark">Deine Auswahl</h3>
+                    <ul className="mt-2 space-y-1 text-sm text-gray-700">
+                        {booking.split('\n').filter((line) => !line.startsWith('Buchungscode:')).map((line) => <li key={line}>{line}</li>)}
+                    </ul>
+                    <p className="mt-3 text-sm text-brand-gray">Das ist eine Anfrage. Fest gebucht ist dein Platz, wenn ich dir zusage.</p>
+                </div>
+            )}
             <div>
                 <label htmlFor="name" className="block text-sm font-medium text-gray-700">
                     Name
@@ -194,14 +210,14 @@ const ContactPage: React.FC<ContactPageProps> = ({ initialSubject = '' }) => {
             </div>
             <div>
                 <label htmlFor="message" className="block text-sm font-medium text-gray-700">
-                    Nachricht
+                    {booking ? 'Nachricht (freiwillig)' : 'Nachricht'}
                 </label>
                 <textarea
                     id="message"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    required
+                    required={!booking}
                     className="mt-1 block w-full bg-white border border-gray-300 rounded-md shadow-sm py-2 px-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-brand-primary focus:border-brand-primary sm:text-sm"
                 />
             </div>
@@ -211,7 +227,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ initialSubject = '' }) => {
                     disabled={isSubmitting}
                     className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-primary hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-brand-primary transition-colors duration-300 disabled:bg-brand-gray disabled:cursor-not-allowed"
                 >
-                    {isSubmitting ? 'Senden...' : 'Nachricht Senden'}
+                    {isSubmitting ? 'Senden...' : booking ? 'Anfrage senden' : 'Nachricht Senden'}
                 </button>
                 {submitError && <p className="mt-4 text-center text-red-500">{submitError}</p>}
             </div>

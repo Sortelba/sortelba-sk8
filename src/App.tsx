@@ -14,10 +14,12 @@ import type { Page } from './types';
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<Page>('home');
   const [contactSubject, setContactSubject] = useState('');
+  const [contactBooking, setContactBooking] = useState('');
 
-  const handleSetPage = useCallback((page: Page, subject: string = '') => {
+  const handleSetPage = useCallback((page: Page, subject: string = '', booking: string = '') => {
     setCurrentPage(page);
     setContactSubject(subject);
+    setContactBooking(booking);
     window.scrollTo(0, 0);
   }, []);
 
@@ -38,7 +40,7 @@ const App: React.FC = () => {
       case 'verein-finder':
         return <VereinFinderPage />;
       case 'contact':
-        return <ContactPage initialSubject={contactSubject} />;
+        return <ContactPage initialSubject={contactSubject} initialBooking={contactBooking} />;
       default:
         return <HomePage onNavigate={handleSetPage} />;
     }
