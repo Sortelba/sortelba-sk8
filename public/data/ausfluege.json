@@ -1,29 +1,4 @@
 {
   "excursionsEnabled": false,
-  "schedule": [
-    {
-      "date": "Samstag, 27. Juli 2024",
-      "location": "Skatepark \"Am O-Weg\", Pforzheim",
-      "status": "Termin vorbei",
-      "isAvailable": false
-    },
-    {
-      "date": "Samstag, 07. September 2024",
-      "location": "Skatepark \"Unter der BrÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼cke\", Heilbronn",
-      "status": "Termin vorbei",
-      "isAvailable": false
-    },
-    {
-      "date": "Donnerstag, 12. August 2026",
-      "location": "Schweiz Wintertur block 36",
-      "status": "2 Plätze",
-      "isAvailable": true
-    },
-    {
-      "date": "Samstag, 18. Oktober 2025",
-      "location": "Frankfurt",
-      "status": "Ausgebucht",
-      "isAvailable": false
-    }
-  ]
+  "schedule": []
 }

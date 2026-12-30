@@ -188,7 +188,7 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
     const pricingOptions = [
         {
             title: "Einzelkurs",
-            price: "40",
+            price: "€40",
             priceDetails: "/ 90 Min.",
             features: [
                 "Individueller Einzelunterricht",
