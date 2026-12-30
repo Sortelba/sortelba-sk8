@@ -44,7 +44,7 @@ const AGBPage: React.FC = () => {
 
           <h3 className="text-xl font-bold text-brand-dark pt-4">§ 8 Datenschutz</h3>
           <p>
-            Personenbezogene Daten der Teilnehmer*innen werden ausschließlich zur Abwicklung des Kurses verwendet. Eine Weitergabe an Dritte erfolgt nicht.
+            Personenbezogene Daten der Teilnehmer*innen werden ausschließlich zur Abwicklung des Kurses verwendet. Eine Weitergabe an Dritte erfolgt nur, soweit dies dafür erforderlich ist, zum Beispiel an technische Dienstleister, die Nachrichten aus dem Kontaktformular zustellen, oder wenn wir gesetzlich dazu verpflichtet sind. Einzelheiten stehen in der Datenschutzerklärung auf dieser Website.
           </p>
 
           <h3 className="text-xl font-bold text-brand-dark pt-4">§ 9 Schlussbestimmungen</h3>

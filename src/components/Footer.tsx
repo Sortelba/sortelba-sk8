@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import type { Page } from '../types';
 import Modal from './Modal';
+import SkateSpotsMap from './SkateSpotsMap';
 import TrickRandomizerModal from './TrickRandomizerModal';
 import { SOCIAL_LINKS } from '../constants';
 
@@ -37,6 +38,7 @@ const VoucherCard: React.FC<{
 
 const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     const [isMapModalOpen, setIsMapModalOpen] = useState(false);
+    const [hasMapConsent, setHasMapConsent] = useState(false);
     const [isRandomizerModalOpen, setIsRandomizerModalOpen] = useState(false);
     const [isVoucherModalOpen, setIsVoucherModalOpen] = useState(false);
 
@@ -106,6 +108,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-sm">
                     <button onClick={() => onNavigate('agb')} className="text-brand-gray hover:text-brand-primary transition-colors duration-300">AGB</button>
                     <button onClick={() => onNavigate('impressum')} className="text-brand-gray hover:text-brand-primary transition-colors duration-300">Impressum</button>
+                    <button onClick={() => onNavigate('datenschutz')} className="text-brand-gray hover:text-brand-primary transition-colors duration-300">Datenschutz</button>
                     <button onClick={() => onNavigate('faq')} className="text-brand-gray hover:text-brand-primary transition-colors duration-300">FAQ</button>
                     <button onClick={() => setIsVoucherModalOpen(true)} className="text-brand-gray hover:text-brand-primary transition-colors duration-300">Gutscheine</button>
                     <button onClick={() => setIsMapModalOpen(true)} className="text-brand-gray hover:text-brand-primary transition-colors duration-300">Skate Spots</button>
@@ -132,13 +135,14 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             onClose={() => setIsMapModalOpen(false)}
             title="Skate Spots Karte"
         >
-            <iframe
-                src="https://www.google.com/maps/d/u/0/embed?mid=12o-_NyQri8gq0pW09KzETCsq1ETRAZ4&ehbc=2E312F"
-                className="w-full h-full border-0"
-                allowFullScreen={true}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
+            <SkateSpotsMap
+                hasConsent={hasMapConsent}
+                onConsent={() => setHasMapConsent(true)}
+                onOpenPrivacy={() => {
+                    setIsMapModalOpen(false);
+                    onNavigate('datenschutz');
+                }}
+            />
         </Modal>
         <TrickRandomizerModal 
             isOpen={isRandomizerModalOpen}

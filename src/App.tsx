@@ -8,6 +8,7 @@ import ContactPage from './components/ContactPage';
 import FAQPage from './components/FAQPage';
 import AGBPage from './components/AGBPage';
 import ImpressumPage from './components/ImpressumPage';
+import DatenschutzPage from './components/DatenschutzPage';
 import VereinFinderPage from './components/VereinFinderPage';
 import type { Page } from './types';
 
@@ -37,6 +38,8 @@ const App: React.FC = () => {
         return <AGBPage />;
       case 'impressum':
         return <ImpressumPage />;
+      case 'datenschutz':
+        return <DatenschutzPage />;
       case 'verein-finder':
         return <VereinFinderPage />;
       case 'contact':
